@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0f172a;
+    background-color: #052e16;
+    background-image: url('/leaves-droplets-bg.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Universal Dynamic Button Micro-Interactions */
+  button, 
+  [role="button"],
+  a.btn {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.18s ease,
+                background-color 0.18s ease,
+                border-color 0.18s ease,
+                color 0.18s ease;
+  }
+
+  /* Hover Lift & Dynamic Glow for Buttons */
+  button:hover:not(:disabled),
+  [role="button"]:hover:not(:disabled) {
+    transform: translateY(-2.5px) scale(1.015);
+    filter: brightness(1.06);
+  }
+
+  /* Active Press & Springy Click Bensation */
+  button:active:not(:disabled),
+  [role="button"]:active:not(:disabled) {
+    transform: translateY(1.5px) scale(0.95) !important;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.12) !important;
+    transition-duration: 0.07s !important;
+  }
+
+  /* Disabled State */
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  /* Color-Specific Dynamic Button Glows */
+  button[class*="bg-emerald-600"]:hover:not(:disabled),
+  button[class*="bg-emerald-700"]:hover:not(:disabled),
+  button[class*="bg-emerald-500"]:hover:not(:disabled) {
+    box-shadow: 0 10px 26px -4px rgba(16, 185, 129, 0.5), 0 4px 12px -2px rgba(16, 185, 129, 0.3), 0 0 0 1px rgba(52, 211, 153, 0.4);
+  }
+
+  button[class*="bg-blue-600"]:hover:not(:disabled),
+  button[class*="bg-blue-700"]:hover:not(:disabled),
+  button[class*="bg-blue-500"]:hover:not(:disabled) {
+    box-shadow: 0 10px 26px -4px rgba(37, 99, 235, 0.5), 0 4px 12px -2px rgba(37, 99, 235, 0.3), 0 0 0 1px rgba(96, 165, 250, 0.4);
+  }
+
+  button[class*="bg-purple-600"]:hover:not(:disabled),
+  button[class*="bg-purple-700"]:hover:not(:disabled) {
+    box-shadow: 0 10px 26px -4px rgba(168, 85, 247, 0.5), 0 4px 12px -2px rgba(168, 85, 247, 0.3);
+  }
+
+  button[class*="bg-amber-600"]:hover:not(:disabled),
+  button[class*="bg-amber-500"]:hover:not(:disabled) {
+    box-shadow: 0 10px 26px -4px rgba(245, 158, 11, 0.5), 0 4px 12px -2px rgba(245, 158, 11, 0.3);
+  }
+
+  button[class*="bg-rose-600"]:hover:not(:disabled),
+  button[class*="bg-rose-500"]:hover:not(:disabled) {
+    box-shadow: 0 10px 26px -4px rgba(244, 63, 94, 0.5), 0 4px 12px -2px rgba(244, 63, 94, 0.3);
+  }
+
+  button[class*="bg-slate-900"]:hover:not(:disabled),
+  button[class*="bg-slate-800"]:hover:not(:disabled) {
+    box-shadow: 0 10px 26px -4px rgba(15, 23, 42, 0.4), 0 4px 12px -2px rgba(15, 23, 42, 0.22);
+  }
+
+  button[class*="bg-white"]:hover:not(:disabled),
+  button[class*="bg-slate-50"]:hover:not(:disabled) {
+    box-shadow: 0 8px 24px -3px rgba(0, 0, 0, 0.1), 0 3px 8px -2px rgba(16, 185, 129, 0.2);
+    border-color: rgba(52, 211, 153, 0.6) !important;
+  }
+
+  /* Animated Icon Dynamics inside Buttons */
+  button svg,
+  [role="button"] svg {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  button:hover:not(:disabled) svg:not(.animate-spin):not(.animate-pulse),
+  [role="button"]:hover:not(:disabled) svg:not(.animate-spin):not(.animate-pulse) {
+    transform: scale(1.15);
+  }
+
+  /* Directional Icon Nudges */
+  button:hover:not(:disabled) .lucide-arrow-right {
+    transform: translateX(5px) scale(1.18);
+  }
+
+  button:hover:not(:disabled) .lucide-arrow-left {
+    transform: translateX(-4px) scale(1.18);
+  }
+
+  button:hover:not(:disabled) .lucide-plus {
+    transform: rotate(90deg) scale(1.22);
+  }
+
+  button:hover:not(:disabled) .lucide-sparkles {
+    transform: rotate(25deg) scale(1.26);
+    filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.6));
+  }
+
+  button:hover:not(:disabled) .lucide-play {
+    transform: translateX(3px) scale(1.24);
+  }
+
+  @keyframes button-droplet-hop {
+    0%, 100% {
+      transform: translateY(0) scale(1.15);
+    }
+    50% {
+      transform: translateY(-3.5px) scale(1.25);
+    }
+  }
+
+  button:hover:not(:disabled) .lucide-droplets,
+  button:hover:not(:disabled) .lucide-droplet {
+    animation: button-droplet-hop 0.6s ease infinite alternate;
+  }
+
+  button:hover:not(:disabled) .lucide-check,
+  button:hover:not(:disabled) .lucide-check-circle-2 {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.5));
+  }
+
+  button:hover:not(:disabled) .lucide-trash-2 {
+    transform: rotate(-14deg) scale(1.2);
+    color: #ef4444;
+  }
+
+  button:hover:not(:disabled) .lucide-rotate-cw,
+  button:hover:not(:disabled) .lucide-refresh-cw {
+    transform: rotate(180deg) scale(1.2);
+  }
+
+  button:hover:not(:disabled) .lucide-download,
+  button:hover:not(:disabled) .lucide-file-spreadsheet {
+    transform: translateY(2.5px) scale(1.18);
+  }
+
+  button:hover:not(:disabled) .lucide-send,
+  button:hover:not(:disabled) .lucide-message-square {
+    transform: translateX(3px) translateY(-2px) scale(1.18);
+  }
+
+  /* ========================================================================= */
+  /* UNIVERSAL DYNAMIC BOX & CARD MICRO-INTERACTIONS                           */
+  /* Applies dynamic hover elevation, spring, dew sheen, glow, and feedback    */
+  /* ========================================================================= */
+
+  .dynamic-box,
+  .card-box,
+  div[class*="rounded-xl"][class*="border"]:not(header):not(footer):not(main):not(#root),
+  div[class*="rounded-2xl"][class*="border"]:not(header):not(footer):not(main):not(#root) {
+    position: relative;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.28s ease,
+                background-color 0.28s ease,
+                filter 0.28s ease;
+  }
+
+  /* Dynamic Elevation & Dew Glow on Box Hover */
+  .dynamic-box:hover,
+  .card-box:hover,
+  div[class*="rounded-xl"][class*="border"]:not(header):not(footer):not(main):not(#root):hover,
+  div[class*="rounded-2xl"][class*="border"]:not(header):not(footer):not(main):not(#root):hover {
+    transform: translateY(-3.5px);
+    box-shadow: 0 20px 38px -10px rgba(0, 0, 0, 0.12), 
+                0 8px 18px -4px rgba(16, 185, 129, 0.18) !important;
+    border-color: rgba(52, 211, 153, 0.65) !important;
+    filter: brightness(1.015);
+  }
+
+  /* When hovering over an inner card, prevent parent container from double-lifting */
+  div[class*="rounded-xl"][class*="border"]:has(> * > div[class*="rounded-xl"][class*="border"]:hover),
+  div[class*="rounded-xl"][class*="border"]:has(> div[class*="rounded-xl"][class*="border"]:hover) {
+    transform: translateY(0) !important;
+  }
+
+  /* Tactile Bouncy Click Compression for Interactive Boxes */
+  .dynamic-box:active,
+  .card-box:active,
+  div[class*="rounded-xl"][class*="border"][class*="cursor-pointer"]:active,
+  div[class*="rounded-2xl"][class*="border"][class*="cursor-pointer"]:active {
+    transform: translateY(-0.5px) scale(0.99) !important;
+    transition-duration: 0.08s !important;
+  }
+
+  /* Prevent form inputs from compressing the box on focus */
+  div[class*="rounded-xl"][class*="border"]:has(input:focus, textarea:focus, select:focus):active {
+    transform: none !important;
+  }
+
+  /* Animated Icon & Badge Dynamics inside Boxes on Box Hover */
+  div[class*="rounded-xl"][class*="border"]:hover .w-10.h-10,
+  div[class*="rounded-xl"][class*="border"]:hover .w-8.h-8,
+  div[class*="rounded-xl"][class*="border"]:hover .w-12.h-12,
+  div[class*="rounded-xl"][class*="border"]:hover .w-13.h-13,
+  div[class*="rounded-2xl"][class*="border"]:hover .w-10.h-10,
+  div[class*="rounded-2xl"][class*="border"]:hover .w-8.h-8,
+  div[class*="rounded-2xl"][class*="border"]:hover .w-12.h-12,
+  div[class*="rounded-2xl"][class*="border"]:hover .w-13.h-13,
+  .dynamic-box:hover .icon-badge {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.35);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+
+  /* Lucide Icons inside Boxes */
+  div[class*="rounded-xl"][class*="border"]:hover > * > svg:not(button svg),
+  div[class*="rounded-xl"][class*="border"]:hover > div > svg:not(button svg),
+  .dynamic-box:hover svg:not(button svg) {
+    transform: scale(1.14) translateY(-1px);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Directional Action Nudges inside Boxes */
+  div[class*="rounded-xl"][class*="border"]:hover .lucide-arrow-right:not(button *) {
+    transform: translateX(5px) scale(1.2);
+    color: #059669;
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+
+  /* Dynamic Water Sheen Reflection Sweep on Box Hover */
+  @keyframes box-water-sheen {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(220%) skewX(-20deg);
+    }
+  }
+
+  .box-sheen,
+  .dynamic-box,
+  div[class*="rounded-xl"][class*="border"][class*="p-"],
+  div[class*="rounded-2xl"][class*="border"][class*="p-"] {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .box-sheen::before,
+  .dynamic-box::before,
+  div[class*="rounded-xl"][class*="border"][class*="p-"]::before,
+  div[class*="rounded-2xl"][class*="border"][class*="p-"]::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.03) 42%,
+      rgba(255, 255, 255, 0.28) 50%,
+      rgba(52, 211, 153, 0.14) 53%,
+      rgba(255, 255, 255, 0.03) 58%,
+      transparent 65%
+    );
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .box-sheen:hover::before,
+  .dynamic-box:hover::before,
+  div[class*="rounded-xl"][class*="border"][class*="p-"]:hover::before,
+  div[class*="rounded-2xl"][class*="border"][class*="p-"]:hover::before {
+    opacity: 1;
+    animation: box-water-sheen 1.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+}
+
+/* Water Droplet Click Ripple Effect */
+@keyframes droplet-ripple-anim {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.8;
+  }
+  45% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.droplet-ripple-effect {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(52, 211, 153, 0.45) 32%, rgba(16, 185, 129, 0.15) 58%, transparent 72%);
+  box-shadow: 0 0 15px rgba(52, 211, 153, 0.4);
+  animation: droplet-ripple-anim 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+  z-index: 50;
+}
+
+/* Primary Button Dynamic Water Sheen / Shimmer */
+@keyframes water-sheen {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  20%, 100% {
+    transform: translateX(250%) skewX(-25deg);
+  }
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-25deg);
+  animation: water-sheen 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Modal Dialog Pop-In Entrance Animation */
+@keyframes modal-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.01) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.fixed.inset-0.z-50 > div[class*="rounded-2xl"],
+div[role="dialog"] > div[class*="rounded-2xl"] {
+  animation: modal-scale-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+
+
